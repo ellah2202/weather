@@ -1,5 +1,5 @@
 
-import type { LocationData } from "./localisation";
+import type { LocationData } from "./localization";
 
 export async function getCurrentLocation(): Promise<LocationData> {
 

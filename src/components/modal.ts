@@ -1,5 +1,5 @@
 import { getCurrentLocation } from "../tools/geolocation";
-import { popularLocations, type LocationData } from "../tools/localisation";
+import { popularLocations, type LocationData } from "../tools/localization";
 
 
 
@@ -34,7 +34,7 @@ export function createLocationModal(
 
             <p class="location-status" role="status"></p>
 
-            <h3>Popular destinations</h3>
+            <h3>Other destinations</h3>
 
             <div class="location-list">
                 ${popularLocations.map((location, index) => `
