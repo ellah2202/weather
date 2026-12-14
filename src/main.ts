@@ -1,4 +1,7 @@
-import './style.css'
+import './style/style.css'
+import getWeather from './tools/weather'
+import nightIcon from "./assets/images/night.png"
+
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 <main class="weather">
@@ -33,7 +36,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <p class="condition">Clear</p>
       <div class="place-row">
         <h1 class="place">Pristina, <strong>XK</strong></h1>
-        <button class="search-btn" type="button" aria-label="Rechercher une ville" title="Rechercher">
+        <button id="location-button" class="search-btn" type="button" aria-label="Rechercher une ville" title="Rechercher">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
       </div>
@@ -56,9 +59,14 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 
       <details class="more">
         <summary>Show More ↓</summary>
-        <p>Ajoutez ici les informations complémentaires.</p>
+        <div class="see-more">
+          <img src="url('${nightIcon}')"" alt="night icon">
+          <p class="hour">23:25</p>
+          <p class="date">25/12/2026</p>
+        </div>
       </details>
     </section>
   </div>
 </main>
 `
+getWeather()
