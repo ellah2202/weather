@@ -1,1 +1,101 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+html, body, #app { min-height: 100%; }
+
+body {
+  min-height: 100dvh;
+  background: radial-gradient(circle at 10% 8%, #8bb3e6 0, #4e83c2 22%, #3069a8 55%);
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: #fff;
+}
+
+.weather {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  padding: 72px 32px 40px;
+}
+
+.logo {
+  position: absolute;
+  top: 20px;
+  left: 24px;
+  height: 145px;
+  width: 120px;
+  display: block;
+}
+
+.content {
+  width: 100%;
+  max-width: 940px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  gap: 24px;
+}
+
+.sun {
+  width: min(100%, 240px);
+  filter: drop-shadow(0 16px 18px rgb(0 0 0 / .2));
+}
+
+.info { text-align: center; }
+.temp { font-size: 80px; font-weight: 200; line-height: 1.1; }
+.condition { font-size: 14px; margin-bottom: 20px; }
+
+.place-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.place { font-size: 19px; font-weight: 400; }
+.place strong { font-weight: 600; }
+
+.search-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / .18);
+  color: #fff;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.search-btn:hover { background: rgb(255 255 255 / .3); }
+.search-btn:focus-visible { outline: 2px solid #ffd84d; outline-offset: 2px; }
+.search-btn svg { width: 15px; height: 15px; }
+
+.details {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  list-style: none;
+  text-align: left;
+}
+.details li { display: flex; align-items: center; gap: 8px; }
+.details svg { width: 34px; height: 34px; }
+.details span { display: block; font-size: 16px; }
+.details small { display: block; font-size: 12px; opacity: .75; }
+
+.more { margin-top: 20px; font-size: 13px; }
+.more summary { list-style: none; cursor: pointer; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary:focus-visible { outline: 2px solid #ffd84d; }
+.more p { margin-top: 10px; opacity: .8; }
+
+@media (max-width: 640px) {
+  .content { grid-template-columns: 1fr; }
+  .sun { width: 170px; }
+  .temp { font-size: 64px; }
+}
