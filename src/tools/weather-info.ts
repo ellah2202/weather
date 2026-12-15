@@ -3,13 +3,26 @@ import cloudIcon from "../assets/images/cloud.png";
 import heavyRainIcon from "../assets/images/heavy-rain.png";
 import snowIcon from "../assets/images/snow.png";
 import windIcon from "../assets/images/wind.png";
+import type { LocationData } from "./localization";
 
+const API_URL = "https://api.open-meteo.com/v1/forecast";
 type WeatherTheme = "clear" | "clear-night" | "cloudy" | "rain" | "snow" | "storm";
 
 interface WeatherInfo {
     label: string;
     theme: WeatherTheme;
     icon: string;
+}
+
+export interface WeatherResponse {
+    current: {
+        temperature_2m: number;
+        relative_humidity_2m: number;
+        wind_speed_10m: number;
+        weather_code: number;
+        is_day: number;
+        time: string;
+    };
 }
 
 export function getWeatherInfo(code: number, isDay: boolean): WeatherInfo {
@@ -54,4 +67,32 @@ export function getWeatherInfo(code: number, isDay: boolean): WeatherInfo {
     return { label: "Unknown", theme: "cloudy", icon: cloudIcon };
 }
 
+export async function fetchWeather(
+    location: LocationData,
+    abortSignal: AbortSignal
+): Promise<WeatherResponse> {
+    const query = new URLSearchParams({
+        latitude: String(location.latitude),
+        longitude: String(location.longitude),
+        current: [
+            "temperature_2m",
+            "relative_humidity_2m",
+            "wind_speed_10m",
+            "weather_code",
+            "is_day",
+        ].join(","),
+        temperature_unit: "celsius",
+        wind_speed_unit: "kmh",
+        timezone: "auto",
+    });
 
+    const response = await fetch(`${API_URL}?${query}`, {
+        signal: abortSignal,
+    });
+
+    if (!response.ok) {
+        throw new Error("Unable to load weather");
+    }
+
+    return response.json() as Promise<WeatherResponse>;
+}
