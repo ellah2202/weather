@@ -1,64 +1,13 @@
-import { createLocationModal } from "../components/modal";
+
 import { popularLocations, type LocationData } from "./localization";
-import sunIcon from "../assets/images/sun.png";
 import dayIcon from "../assets/images/day.png";
 import nightIcon from "../assets/images/night.png";
-import cloudIcon from "../assets/images/cloud.png";
-import heavyRainIcon from "../assets/images/heavy-rain.png";
-import snowIcon from "../assets/images/snow.png";
-import windIcon from "../assets/images/wind.png";
+import { getWeatherInfo } from "./weather-info";
+import { setNewLocation } from "./utils";
 
 const API_URL = "https://api.open-meteo.com/v1/forecast";
-
-type WeatherTheme = "clear" | "clear-night" | "cloudy" | "rain" | "snow" | "storm";
-
-interface WeatherInfo {
-    label: string;
-    theme: WeatherTheme;
-    icon: string;
-}
-
-function getWeatherInfo(code: number, isDay: boolean): WeatherInfo {
-    if (code === 0) {
-        return isDay
-            ? { label: "Clear sky", theme: "clear", icon: sunIcon }
-            : { label: "Clear sky", theme: "clear-night", icon: sunIcon };
-    }
-    if (code === 1 || code === 2) {
-        return { label: code === 1 ? "Mainly clear" : "Partly cloudy", theme: isDay ? "clear" : "clear-night", icon: cloudIcon };
-    }
-    if (code === 3) {
-        return { label: "Overcast", theme: "cloudy", icon: cloudIcon };
-    }
-    if (code === 45 || code === 48) {
-        return { label: "Fog", theme: "cloudy", icon: windIcon };
-    }
-    if ([51, 53, 55].includes(code)) {
-        return { label: "Drizzle", theme: "rain", icon: heavyRainIcon };
-    }
-    if ([56, 57].includes(code)) {
-        return { label: "Freezing drizzle", theme: "rain", icon: heavyRainIcon };
-    }
-    if ([61, 63, 65].includes(code)) {
-        return { label: "Rain", theme: "rain", icon: heavyRainIcon };
-    }
-    if ([66, 67].includes(code)) {
-        return { label: "Freezing rain", theme: "rain", icon: heavyRainIcon };
-    }
-    if ([71, 73, 75, 77].includes(code)) {
-        return { label: "Snow", theme: "snow", icon: snowIcon };
-    }
-    if ([80, 81, 82].includes(code)) {
-        return { label: "Rain showers", theme: "rain", icon: heavyRainIcon };
-    }
-    if ([85, 86].includes(code)) {
-        return { label: "Snow showers", theme: "snow", icon: snowIcon };
-    }
-    if ([95, 96, 99].includes(code)) {
-        return { label: "Thunderstorm", theme: "storm", icon: heavyRainIcon };
-    }
-    return { label: "Unknown", theme: "cloudy", icon: cloudIcon };
-}
+const defaultLocation =
+    popularLocations.find((location) => location.name === "Antananarivo") ?? popularLocations[0];
 
 interface WeatherResponse {
     current: {
@@ -132,17 +81,7 @@ export async function getWeather(location: LocationData): Promise<void> {
     }
 }
 
-const defaultLocation =
-    popularLocations.find((location) => location.name === "Antananarivo") ?? popularLocations[0];
-
 export function initWeather(): void {
     void getWeather(defaultLocation);
-
-    document
-        .querySelector("#location-button")
-        ?.addEventListener("click", () => {
-            createLocationModal((location) => {
-                void getWeather(location);
-            });
-        });
+    setNewLocation();
 }
