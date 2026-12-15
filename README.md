@@ -39,7 +39,7 @@ npm run dev
 
 - Faire des requêtes à une API avec `fetch`
 - Afficher dynamiquement des données dans une page
-- Déployer un projet sur Vercel
+- La difficulte c'est d'afficher en temps reel, parce que c'est assez facile d'afficher une fois et d'attendre que l'user actualise la page
 
 ## 💙 Crédits
 

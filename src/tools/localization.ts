@@ -58,11 +58,25 @@ export const popularLocations: LocationData[] = [
         countryCode: "AE"
     },
     {
-        name: "Singapore",
-        latitude: 1.3521,
-        longitude: 103.8198,
-        country: "Singapore",
-        countryCode: "SG"
+        name: "Pekin",
+        latitude: 34.6681,
+        longitude: 104.1658,
+        country: "China",
+        countryCode: "CN"
+    },
+    {
+        name: "Ottawa",
+        latitude: 62.3933,
+        longitude: -96.8181,
+        country: "Canada",
+        countryCode: "CA"
+    },
+    {
+        name: "Moscou",
+        latitude: 61.5231,
+        longitude: 105.1000,
+        country: "Russia",
+        countryCode: "RU"
     },
     {
         name: "Sydney",

@@ -133,7 +133,7 @@ export async function getWeather(location: LocationData): Promise<void> {
 }
 
 const defaultLocation =
-    popularLocations.find((location) => location.name === "Berlin") ?? popularLocations[0];
+    popularLocations.find((location) => location.name === "Antananarivo") ?? popularLocations[0];
 
 export function initWeather(): void {
     void getWeather(defaultLocation);
