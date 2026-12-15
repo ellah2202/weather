@@ -44,3 +44,16 @@ npm run dev
 ## 💙 Crédits
 
 Données météo fournies par [Open-Meteo](https://open-meteo.com/).
+
+## 💙 Un projet en apprentissage
+
+Comme c’est l’un de mes premiers projets, tout n’est sans doute pas parfait. Les retours, les idées et les conseils sont les bienvenus : ouvrez une *issue* ou proposez une *pull request*.
+
+---
+
+<div align="center">
+
+
+![Weather](https://img.shields.io/badge/Clock-44adfc?style=for-the-badge) ![Humidity](https://img.shields.io/badge/Pomodoro-44adfc?style=for-the-badge) ![Wind-speed](https://img.shields.io/badge/Todo-44adfc?style=for-the-badge) ![Different location](https://img.shields.io/badge/Stopwatch-44adfc?style=for-the-badge) 
+
+</div>
