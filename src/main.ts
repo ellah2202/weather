@@ -40,7 +40,6 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <summary>Show More ↓</summary>
         <div class="see-more">
           <img class="more-icon" src="${dayIcon}" alt="Clear sky">
-          <p class="">updated on :</p>
           <p class="hour">-- : --</p>
           <p class="date">--/--/----</p>
         </div>
