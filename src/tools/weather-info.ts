@@ -15,6 +15,7 @@ interface WeatherInfo {
 }
 
 export interface WeatherResponse {
+    utc_offset_seconds: number;
     current: {
         temperature_2m: number;
         relative_humidity_2m: number;

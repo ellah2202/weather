@@ -17,6 +17,38 @@ export function setNewLocation(onSelect: (location: LocationData) => void) {
         });
 }
 
+let clockInterval: ReturnType<typeof setInterval> | undefined;
+
+export function startClock(utcOffsetSeconds: number) {
+    if (clockInterval !== undefined) clearInterval(clockInterval);
+
+    const tick = () => {
+        const now = new Date();
+        const localTime = new Date(
+            now.getTime() + utcOffsetSeconds * 1000 + now.getTimezoneOffset() * 60 * 1000
+        );
+
+        setText(
+            ".hour",
+            localTime.toLocaleTimeString("en-GB", {
+                hour: "2-digit",
+                minute: "2-digit",
+            })
+        );
+        setText(".date", localTime.toLocaleDateString("en-GB"));
+    };
+
+    tick();
+    clockInterval = setInterval(tick, 1000);
+}
+
+export function stopClock() {
+    if (clockInterval !== undefined) {
+        clearInterval(clockInterval);
+        clockInterval = undefined;
+    }
+}
+
 export function renderWeather(
     location: LocationData,
     data: WeatherResponse
@@ -52,15 +84,5 @@ export function renderWeather(
         moreIcon.alt = isDay ? "Day" : "Night";
     }
 
-    const date = new Date(current.time);
-
-    setText(
-        ".hour",
-        date.toLocaleTimeString("en-GB", {
-            hour: "2-digit",
-            minute: "2-digit",
-        })
-    );
-
-    setText(".date", date.toLocaleDateString("en-GB"));
+    startClock(data.utc_offset_seconds);
 }
