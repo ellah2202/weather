@@ -54,6 +54,6 @@ Comme c’est l’un de mes premiers projets, tout n’est sans doute pas parfai
 <div align="center">
 
 
-![Weather](https://img.shields.io/badge/Clock-44adfc?style=for-the-badge) ![Humidity](https://img.shields.io/badge/Pomodoro-44adfc?style=for-the-badge) ![Wind-speed](https://img.shields.io/badge/Todo-44adfc?style=for-the-badge) ![Different location](https://img.shields.io/badge/Stopwatch-44adfc?style=for-the-badge) 
+![Weather](https://img.shields.io/badge/Weather-44adfc?style=for-the-badge) ![Humidity](https://img.shields.io/badge/Humidity-44adfc?style=for-the-badge) ![Wind-speed](https://img.shields.io/badge/Wind-speed-44adfc?style=for-the-badge) ![Different-location](https://img.shields.io/badge/Different-location-44adfc?style=for-the-badge) 
 
 </div>
