@@ -1,6 +1,7 @@
 import './style/style.css'
 import { initWeather } from './tools/weather'
 import sunIcon from "./assets/images/sun.png"
+import dayIcon from "./assets/images/day.png"
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
 <main class="weather">
@@ -13,7 +14,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <p class="temp">--°C</p>
       <p class="condition">Loading...</p>
       <div class="place-row">
-        <h1 class="place">Berlin, <strong>DE</strong></h1>
+        <h1 class="place">-- , <strong>--</strong></h1>
         <button id="location-button" class="search-btn" type="button" aria-label="Search for a city" title="Search">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
@@ -38,8 +39,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       <details class="more">
         <summary>Show More ↓</summary>
         <div class="see-more">
-          <img class="more-icon" src="${sunIcon}" alt="Clear sky">
-          <p class="hour">--:--</p>
+          <img class="more-icon" src="${dayIcon}" alt="Clear sky">
+          <p class="">updated on :</p>
+          <p class="hour">-- : --</p>
           <p class="date">--/--/----</p>
         </div>
       </details>

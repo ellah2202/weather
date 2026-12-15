@@ -1,6 +1,5 @@
 import { createLocationModal } from "../components/modal";
 import type { LocationData } from "./localization";
-import { getWeather } from "./weather";
 import { getWeatherInfo, type WeatherResponse } from "./weather-info";
 import dayIcon from "../assets/images/day.png";
 import nightIcon from "../assets/images/night.png";
@@ -10,16 +9,12 @@ export function setText(selector: string, text: string) {
     if (element) element.textContent = text;
 }
 
-export function setNewLocation() {
-    let controller = new AbortController();
-
+export function setNewLocation(onSelect: (location: LocationData) => void) {
     document
-    .querySelector("#location-button")
-    ?.addEventListener("click", () => {
-        createLocationModal((location) => {
-            void getWeather(location, controller.signal);
+        .querySelector("#location-button")
+        ?.addEventListener("click", () => {
+            createLocationModal(onSelect);
         });
-    });
 }
 
 export function renderWeather(

@@ -1,4 +1,3 @@
-
 import { popularLocations, type LocationData } from "./localization";
 import { fetchWeather } from "./weather-info";
 import { renderWeather, setNewLocation, setText } from "./utils";
@@ -9,40 +8,42 @@ const defaultLocation =
 const selectedLocation = signal<LocationData>(defaultLocation);
 
 export async function getWeather(
-    location: LocationData, 
-    abortSignal: AbortSignal): 
-    Promise<void>
-{
+    location: LocationData,
+    abortSignal: AbortSignal
+): Promise<void> {
     setText(".condition", "Loading...");
 
     try {
         const data = await fetchWeather(location, abortSignal);
 
-        if (abortSignal.aborted)
-            return;
+        if (abortSignal.aborted) return;
 
         renderWeather(location, data);
     } catch {
+        if (abortSignal.aborted) return;
         setText(".condition", "Unable to load weather");
     }
 }
 
-export const initWeather = effect(() =>{
+export function initWeather() {
+    setNewLocation((location) => {
+        selectedLocation.value = location;
+    });
 
-    const location = selectedLocation.value;
-    let controller = new AbortController();
-    getWeather(location, controller.signal);
+    return effect(() => {
+        const location = selectedLocation.value;
+        let controller = new AbortController();
+        void getWeather(location, controller.signal);
 
-    const interval = setInterval(() => {
-        controller.abort();
-        controller = new AbortController();
-        getWeather(location, controller.signal);
-    }, 1000);
+        const interval = setInterval(() => {
+            controller.abort();
+            controller = new AbortController();
+            void getWeather(location, controller.signal);
+        }, 10 * 60 * 1000);
 
-    setNewLocation();
-
-    return () => {
-        clearInterval(interval);
-        controller.abort();
-    };
-})
+        return () => {
+            clearInterval(interval);
+            controller.abort();
+        };
+    });
+}
